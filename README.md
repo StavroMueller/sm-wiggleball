@@ -9,8 +9,14 @@ https://www.youtube.com/watch?v=wvuZpBOGxHc
 
 `keymap.c` is for the Nano 2 (RP2040, QMK target `ploopyco/nano_2/rev2_003`).
 
-- wiggle the ball left/right to toggle scroll mode
-- the button is a left click
+- wiggle the ball up/down to toggle scroll mode (left/right also leaves it)
+- wiggle the ball left/right for the command layer: the cursor freezes, then one action:
+  - flick left/right: switch desktop
+  - flick up: Mission Control
+  - tap the button: back
+  - hold the button (600 ms): lock screen
+  - do nothing for 1.5 s: cancel (flicking down is ignored)
+- tap the button for a left click, press and roll to drag, press and hold still (250 ms) for a right click
 - caps lock or num lock on also puts the ball in scroll mode
 
 prebuilt firmware: `ploopy_nano_2_wiggleball.uf2`
@@ -37,7 +43,7 @@ cp keymap.c ~/qmk_firmware/keyboards/ploopyco/nano_2/keymaps/wiggleball/
 qmk compile -kb ploopyco/nano_2/rev2_003 -km wiggleball
 ```
 
-wiggle sensitivity and scroll speed are the `#define`s at the top of `keymap.c`.
+wiggle sensitivity, scroll speed and right click hold time are the `#define`s at the top of `keymap.c`.
 
 ## original Ploopy Nano
 
